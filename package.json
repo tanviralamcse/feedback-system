@@ -1,0 +1,14 @@
+{
+  "name": "feedback-system",
+  "version": "1.0.0",
+  "description": "Freelancer feedback collection system",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "google-spreadsheet": "^4.1.2",
+    "uuid": "^9.0.1"
+  }
+}

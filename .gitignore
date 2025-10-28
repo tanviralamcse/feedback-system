@@ -13,9 +13,9 @@ yarn.lock
 .env.development.local
 
 # Google Service Account (NEVER COMMIT THIS!)
-*.json
 service-account*.json
 credentials.json
+centering-rider-476520-a5-d5397e588d55.json
 
 # Logs
 npm-debug.log*
