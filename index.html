@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancer Feedback System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        h2 {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            color: #667eea;
+            transition: all 0.3s;
+        }
+
+        .nav-tab:hover {
+            background: #f0f0f0;
+        }
+
+        .nav-tab.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="url"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .generated-link {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 2px solid #667eea;
+        }
+
+        .generated-link strong {
+            display: block;
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .generated-link .link-text {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            word-break: break-all;
+            color: #667eea;
+            font-family: monospace;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .copy-btn {
+            padding: 8px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .copy-btn:hover {
+            background: #5568d3;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 10px;
+            font-size: 40px;
+            margin: 20px 0;
+        }
+
+        .star {
+            cursor: pointer;
+            color: #ddd;
+            transition: color 0.2s;
+            user-select: none;
+        }
+
+        .star.active {
+            color: #ffc107;
+        }
+
+        .profile-header {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #667eea;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-bio {
+            color: #666;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .stats-number {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stats-label {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .feedback-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .feedback-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .feedback-info {
+            flex: 1;
+        }
+
+        .feedback-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .feedback-company {
+            color: #666;
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .feedback-stars {
+            color: #ffc107;
+            font-size: 20px;
+        }
+
+        .feedback-text {
+            color: #555;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .feedback-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+            color: #999;
+            flex-wrap: wrap;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .stats-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showPage('admin')">Admin Panel</button>
+            <button class="nav-tab" onclick="showPage('profile')">Public Profile</button>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="admin" class="page active">
+            <div class="card">
+                <h1>Generate Feedback Link</h1>
+                <p style="color: #666; margin-bottom: 30px;">Create a one-time link for your client to submit feedback</p>
+
+                <div id="adminAlert"></div>
+
+                <div class="form-group">
+                    <label for="taskDetails">Task Details *</label>
+                    <textarea id="taskDetails" placeholder="e.g., Website redesign for ABC Company" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskLocation">Task Location/Project</label>
+                    <input type="text" id="taskLocation" placeholder="e.g., New York, Remote, Project Alpha">
+                </div>
+
+                <button class="btn" onclick="generateLink()" id="generateBtn">Generate Feedback Link</button>
+
+                <div id="linkOutput"></div>
+            </div>
+
+            <div class="card">
+                <h2>Profile Settings</h2>
+                
+                <div id="profileAlert"></div>
+
+                <div class="form-group">
+                    <label for="profileName">Your Name *</label>
+                    <input type="text" id="profileName" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="profilePhoto">Profile Photo URL *</label>
+                    <input type="url" id="profilePhoto" placeholder="https://example.com/photo.jpg" required>
+                    <small style="color: #666; display: block; margin-top: 5px;">Tip: Upload to Imgur or use a direct image URL</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="profileBio">Bio *</label>
+                    <textarea id="profileBio" placeholder="Tell clients about yourself and your expertise..." required></textarea>
+                </div>
+
+                <button class="btn" onclick="saveProfile()" id="saveProfileBtn">Save Profile</button>
+            </div>
+        </div>
+
+        <!-- Feedback Form -->
+        <div id="feedback-form" class="page">
+            <div class="card">
+                <h1>Share Your Feedback</h1>
+                <p style="color: #666; margin-bottom: 10px;" id="feedbackTaskInfo"></p>
+                <p style="color: #999; font-size: 14px; margin-bottom: 30px;" id="feedbackTaskLocation"></p>
+
+                <div id="feedbackAlert"></div>
+
+                <div class="form-group">
+                    <label for="clientName">Your Name *</label>
+                    <input type="text" id="clientName" required placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="clientCompany">Company</label>
+                    <input type="text" id="clientCompany" placeholder="Your company name (optional)">
+                </div>
+
+                <div class="form-group">
+                    <label>Rating *</label>
+                    <div class="star-rating" id="starRating">
+                        <span class="star" data-rating="1" onclick="setRating(1)">★</span>
+                        <span class="star" data-rating="2" onclick="setRating(2)">★</span>
+                        <span class="star" data-rating="3" onclick="setRating(3)">★</span>
+                        <span class="star" data-rating="4" onclick="setRating(4)">★</span>
+                        <span class="star" data-rating="5" onclick="setRating(5)">★</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="feedbackText">Your Feedback *</label>
+                    <textarea id="feedbackText" required placeholder="Share your experience working together..."></textarea>
+                </div>
+
+                <button class="btn" onclick="submitFeedback()" id="submitBtn">Submit Feedback</button>
+            </div>
+        </div>
+
+        <!-- Public Profile -->
+        <div id="profile" class="page">
+            <div class="card">
+                <div class="profile-header">
+                    <img id="displayPhoto" src="https://via.placeholder.com/150" alt="Profile Photo" class="profile-photo">
+                    <div class="profile-info">
+                        <h1 id="displayName">Loading...</h1>
+                        <p class="profile-bio" id="displayBio">Loading profile...</p>
+                    </div>
+                </div>
+
+                <div class="profile-grid">
+                    <div>
+                        <h2>Recent Feedback</h2>
+                        <div id="feedbackList">
+                            <div class="loading">Loading feedback...</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="stats-card">
+                            <div class="stats-number" id="avgRating">0</div>
+                            <div class="stats-label">Average Rating</div>
+                            <div style="margin-top: 10px; font-size: 30px;">⭐</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+        
+        let selectedRating = 0;
+        let currentToken = null;
+        let feedbackData = {};
+
+        window.onload = function() {
+            checkForFeedbackToken();
+            loadProfile();
+        };
+
+        function checkForFeedbackToken() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('token');
+            
+            if (token) {
+                currentToken = token;
+                verifyAndShowFeedbackForm(token);
+            }
+        }
+
+        async function verifyAndShowFeedbackForm(token) {
+            try {
+                const response = await fetch(`${API_BASE}/verifyToken?token=${token}`);
+                const data = await response.json();
+                
+                if (data.valid) {
+                    document.getElementById('feedbackTaskInfo').textContent = `Task: ${data.taskDetails}`;
+                    document.getElementById('feedbackTaskLocation').textContent = data.taskLocation ? `Location: ${data.taskLocation}` : '';
+                    feedbackData = data;
+                    showPage('feedback-form');
+                } else {
+                    showAlert('feedbackAlert', data.error, 'error');
+                    setTimeout(() => {
+                        window.location.href = window.location.pathname;
+                    }, 3000);
+                }
+            } catch (error) {
+                showAlert('feedbackAlert', 'Error verifying link', 'error');
+            }
+        }
+
+        async function generateLink() {
+            const taskDetails = document.getElementById('taskDetails').value.trim();
+            const taskLocation = document.getElementById('taskLocation').value.trim();
+            
+            if (!taskDetails) {
+                showAlert('adminAlert', 'Please enter task details', 'error');
+                return;
+            }
+            
+            const btn = document.getElementById('generateBtn');
+            btn.disabled = true;
+            btn.textContent = 'Generating...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/generateToken`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ taskDetails, taskLocation })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    const feedbackUrl = `${window.location.origin}?token=${data.token}`;
+                    
+                    document.getElementById('linkOutput').innerHTML = `
+                        <div class="generated-link">
+                            <strong>✅ Feedback Link Generated!</strong>
+                            <div class="link-text">${feedbackUrl}</div>
+                            <button class="copy-btn" onclick="copyLink('${feedbackUrl}')">📋 Copy Link</button>
+                            <p style="margin-top: 15px; color: #666; font-size: 14px;">
+                                Share this link with your client. It can only be used once.
+                            </p>
+                        </div>
+                    `;
+                    
+                    document.getElementById('taskDetails').value = '';
+                    document.getElementById('taskLocation').value = '';
+                    showAlert('adminAlert', 'Link generated successfully!', 'success');
+                } else {
+                    showAlert('adminAlert', data.error || 'Failed to generate link', 'error');
+                }
+            } catch (error) {
+                showAlert('adminAlert', 'Error: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Generate Feedback Link';
+            }
+        }
+
+        function copyLink(url) {
+            navigator.clipboard.writeText(url).then(() => {
+                alert('Link copied to clipboard!');
+            });
+        }
+
+        function setRating(rating) {
+            selectedRating = rating;
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        async function submitFeedback() {
+            const name = document.getElementById('clientName').value.trim();
+            const company = document.getElementById('clientCompany').value.trim();
+            const feedback = document.getElementById('feedbackText').value.trim();
+            
+            if (!name || !feedback || selectedRating === 0) {
+                showAlert('feedbackAlert', 'Please fill in all required fields and select a rating', 'error');
+                return;
+            }
+            
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Submitting...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/submitFeedback`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        token: currentToken,
+                        name,
+                        company,
+                        rating: selectedRating,
+                        feedback,
+                        taskDetails: feedbackData.taskDetails,
+                        taskLocation: feedbackData.taskLocation
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('feedbackAlert', '✅ Thank you! Your feedback has been submitted successfully.', 'success');
+                    document.getElementById('clientName').value = '';
+                    document.getElementById('clientCompany').value = '';
+                    document.getElementById('feedbackText').value = '';
+                    setRating(0);
+                    
+                    setTimeout(() => {
+                        window.location.href = window.location.pathname;
+                    }, 2000);
+                } else {
+                    showAlert('feedbackAlert', data.error || 'Failed to submit feedback', 'error');
+                }
+            } catch (error) {
+                showAlert('feedbackAlert', 'Error: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Submit Feedback';
+            }
+        }
+
+        async function saveProfile() {
+            const name = document.getElementById('profileName').value.trim();
+            const photo = document.getElementById('profilePhoto').value.trim();
+            const bio = document.getElementById('profileBio').value.trim();
+            
+            if (!name || !photo || !bio) {
+                showAlert('profileAlert', 'Please fill in all fields', 'error');
+                return;
+            }
+            
+            const btn = document.getElementById('saveProfileBtn');
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/saveProfile`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, photo, bio })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('profileAlert', 'Profile saved successfully!', 'success');
+                    loadProfile();
+                } else {
+                    showAlert('profileAlert', 'Failed to save profile', 'error');
+                }
+            } catch (error) {
+                showAlert('profileAlert', 'Error: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Save Profile';
+            }
+        }
+
+        async function loadProfile() {
+            try {
+                const response = await fetch(`${API_BASE}/getProfile`);
+                const data = await response.json();
+                
+                document.getElementById('displayName').textContent = data.name;
+                document.getElementById('displayPhoto').src = data.photo;
+                document.getElementById('displayBio').textContent = data.bio;
+                
+                document.getElementById('profileName').value = data.name;
+                document.getElementById('profilePhoto').value = data.photo;
+                document.getElementById('profileBio').value = data.bio;
+                
+                loadFeedback();
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+
+        async function loadFeedback() {
+            try {
+                const response = await fetch(`${API_BASE}/getFeedback`);
+                const data = await response.json();
+                
+                document.getElementById('avgRating').textContent = data.average;
+                
+                const feedbackList = document.getElementById('feedbackList');
+                
+                if (data.feedbacks.length === 0) {
+                    feedbackList.innerHTML = '<p style="color: #666; text-align: center; padding: 40px;">No feedback yet. Share your feedback link with clients!</p>';
+                    return;
+                }
+                
+                feedbackList.innerHTML = data.feedbacks.map(fb => {
+                    const stars = '★'.repeat(fb.rating) + '☆'.repeat(5 - fb.rating);
+                    const date = new Date(fb.timestamp).toLocaleDateString();
+                    
+                    return `
+                        <div class="feedback-item">
+                            <div class="feedback-header">
+                                <div class="feedback-info">
+                                    <div class="feedback-name">${fb.name}</div>
+                                    ${fb.company ? `<div class="feedback-company">${fb.company}</div>` : ''}
+                                </div>
+                                <div class="feedback-stars">${stars}</div>
+                            </div>
+                            <div class="feedback-text">${fb.feedback}</div>
+                            <div class="feedback-meta">
+                                <span>📅 ${date}</span>
+                                <span>📍 ${fb.taskLocation || 'No location'}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Error loading feedback:', error);
+            }
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (pageId === 'profile') {
+                loadProfile();
+            }
+        }
+
+        function showAlert(elementId, message, type) {
+            const alertDiv = document.getElementById(elementId);
+            alertDiv.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => {
+                alertDiv.innerHTML = '';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
